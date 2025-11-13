@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  ai-travel-planner:
+    build:
+      context: .
+      args:
+        - VITE_SUPABASE_URL=${VITE_SUPABASE_URL}
+        - VITE_SUPABASE_ANON_KEY=${VITE_SUPABASE_ANON_KEY}
+        - VITE_AMAP_API_KEY=${VITE_AMAP_API_KEY}
+        - VITE_DASHSCOPE_API_KEY=${VITE_DASHSCOPE_API_KEY}
+        - VITE_XFYUN_APP_ID=${VITE_XFYUN_APP_ID}
+        - VITE_XFYUN_API_KEY=${VITE_XFYUN_API_KEY}
+        - VITE_XFYUN_API_SECRET=${VITE_XFYUN_API_SECRET}
+    ports:
+      - "80:80"
+    restart: unless-stopped
+
